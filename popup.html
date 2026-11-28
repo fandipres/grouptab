@@ -114,19 +114,14 @@
     .fav-empty { background: var(--accent-soft); }
     @media (prefers-color-scheme: dark) { img.fav { padding: 1px; background: #e8eaed; } } /* favicon gelap tetap terlihat */
 
-    .icon-btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--muted);
-    }
-    .icon-btn:hover, .icon-btn[aria-expanded="true"] { background: var(--surface); color: var(--text); }
-
-    /* panel aksi / konfirmasi di bawah baris */
+    /* baris aksi (selalu tampil) / konfirmasi di bawah baris */
     .panel { padding: 0 8px 8px; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .act {
-      display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; text-align: left;
+      display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; height: 32px; padding: 0 4px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; white-space: nowrap;
     }
+    .act svg { width: 14px; height: 14px; }
     .act:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .act.danger { color: var(--danger); }
     .act.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }

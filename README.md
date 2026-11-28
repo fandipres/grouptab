@@ -7,7 +7,7 @@ GroupTab is a Chrome extension that saves your open tabs as a named group and op
 * **Save All or Selected Tabs:** Save every tab in the current window, or Ctrl/Shift-click tabs to save only some of them.
 * **Open as a Tab Group:** One click reopens a saved group as a named Chrome tab group.
 * **Add or Replace Tabs:** Add the tabs you have open to an existing group (tabs already in it are skipped), or replace its contents.
-* **Rename and Delete:** Manage groups from the popup. Replacing and deleting ask for confirmation first.
+* **Rename and Delete:** Every group card shows Add, Replace, Rename, and Delete buttons, so each action is one click away. Replacing and deleting ask for confirmation first.
 * **Search:** A search box appears once you have five or more groups.
 * **Stored as Bookmarks:** Groups live in a "GroupTab" folder in your bookmarks. Nothing is sent to a server.
 * **Light and Dark Mode:** The popup follows your system theme.

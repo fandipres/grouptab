@@ -21,7 +21,6 @@ function el(tag, props = {}, ...children) {
 // Ikon statis (bukan data pengguna), aman disisipkan sebagai SVG.
 const ICONS = {
   open: '<path d="M7 17L17 7M9 7h8v8"/>',
-  more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
   add: '<path d="M12 5v14M5 12h14"/>',
   overwrite: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
   rename: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
@@ -244,27 +243,22 @@ function favStack(links) {
   return wrap;
 }
 
-function closeOtherPanels(except) {
-  for (const li of document.querySelectorAll(".item")) {
-    if (li === except) continue;
-    li.querySelector(".panel").hidden = true;
-    li.querySelector(".more").setAttribute("aria-expanded", "false");
-  }
-}
-
+// Aksi selalu tampil di tiap kartu (permintaan pemilik: sering dipakai, jangan tambah satu klik).
 function showActions(li, folder, linkCount) {
   const panel = li.querySelector(".panel");
-  const action = (name, label, onclick, cls = "", title = null) =>
-    el("button", { class: `act ${cls}`, type: "button", onclick, title }, icon(name), el("span", { text: label }));
+  const action = (name, label, title, onclick, cls = "") =>
+    el("button", { class: `act ${cls}`, type: "button", onclick, title, "aria-label": `${title}: ${folder.title}` },
+      icon(name), el("span", { text: label }));
 
-  const addBtn = action("add", "Add open tabs", () => run(() => addTabsToGroup(folder.id, folder.title), addBtn));
+  const addBtn = action("add", "Add", "Add the tabs open now to this group",
+    () => run(() => addTabsToGroup(folder.id, folder.title), addBtn));
   panel.replaceChildren(el("div", { class: "actions" },
     addBtn,
-    action("overwrite", "Replace tabs", () => showConfirm(li, folder, linkCount,
+    action("overwrite", "Replace", "Replace this group's tabs with the tabs open now", () => showConfirm(li, folder, linkCount,
       `Replace the ${tabsText(linkCount)} in "${folder.title}" with the tabs open now?`, "Replace",
-      () => overwriteGroup(folder.id, folder.title)), "", "Replace this group's tabs with the tabs open now"),
-    action("rename", "Rename", () => startRename(li, folder)),
-    action("trash", "Delete group", () => showConfirm(li, folder, linkCount,
+      () => overwriteGroup(folder.id, folder.title))),
+    action("rename", "Rename", "Rename this group", () => startRename(li, folder)),
+    action("trash", "Delete", "Delete this group", () => showConfirm(li, folder, linkCount,
       `Delete "${folder.title}" and its ${tabsText(linkCount)}? You can't undo this.`, "Delete",
       () => deleteGroup(folder.id, folder.title)), "danger")
   ));
@@ -327,19 +321,9 @@ function renderItem(folder, children) {
     el("span", { class: "go" }, icon("open")));
   main.addEventListener("click", () => run(() => openGroup(folder.id, folder.title), main));
 
-  const more = el("button", { class: "icon-btn more", type: "button", "aria-expanded": "false",
-    "aria-label": `More actions for ${folder.title}`, title: "More actions" }, icon("more"));
-  const panel = el("div", { class: "panel", hidden: true });
   const li = el("li", { class: "item", "data-name": folder.title.toLowerCase() },
-    el("div", { class: "item-row" }, main, more), panel);
-
-  more.addEventListener("click", () => {
-    const opening = panel.hidden;
-    closeOtherPanels(li);
-    panel.hidden = !opening;
-    more.setAttribute("aria-expanded", String(opening));
-    if (opening) showActions(li, folder, links.length);
-  });
+    el("div", { class: "item-row" }, main), el("div", { class: "panel" }));
+  showActions(li, folder, links.length);
   return li;
 }
 
