@@ -15,12 +15,15 @@ GroupTab is a Chrome extension that saves your open tabs as a named group and op
 ## 💻 Application Preview
 
 ![Popup in Light Mode](./previews/popup-light.png)
+
 *Popup in light mode.*
 
 ![Popup in Dark Mode](./previews/popup-dark.png)
+
 *Popup in dark mode.*
 
 ![Group Actions](./previews/group-actions.png)
+
 *Actions for a saved group.*
 
 ## 🛠️ Tech Stack
