@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6b7a;
+      --line: #e3e8ef;
+      --accent: #1a73e8;
+      --accent-ink: #ffffff;
+      --accent-soft: #e8f0fe;
+      --danger: #c5221f;
+      --danger-soft: #fce8e6;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181d;
+        --surface: #1d2027;
+        --card: #22262e;
+        --text: #e8eaed;
+        --muted: #9aa4b2;
+        --line: #323844;
+        --accent: #8ab4f8;
+        --accent-ink: #0b1a33;
+        --accent-soft: #1f2b40;
+        --danger: #f28b82;
+        --danger-soft: #3a2422;
+        --shadow: none;
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      width: 360px;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; opacity: 0.55; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ---- kepala */
+    .top { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+    .top img { border-radius: 8px; }
+    h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    .muted { margin: 0; color: var(--muted); font-size: 12px; }
+
+    /* ---- kartu simpan */
+    .save {
+      margin: 0 12px 12px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+    .label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 12px; color: var(--muted); }
+    .field {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 12px; border: 1px solid transparent; border-radius: 10px; font-weight: 600;
+    }
+    .btn-primary { width: 100%; margin-top: 8px; background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+    .hint { margin: 6px 2px 0; color: var(--muted); font-size: 12px; }
+
+    /* ---- daftar group */
+    .groups { padding: 0 12px; }
+    .groups-head { display: flex; align-items: center; justify-content: space-between; margin: 2px 4px 8px; }
+    h2 { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .badge { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; text-align: center; }
+    .search { margin-bottom: 8px; }
+    .list { display: flex; flex-direction: column; gap: 6px; max-height: 330px; margin: 0; padding: 0 0 4px; overflow-y: auto; list-style: none; }
+
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .item-row { display: flex; align-items: center; gap: 2px; padding: 4px; }
+    .item-main {
+      flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+      padding: 6px 8px; background: none; border: 0; border-radius: 9px; text-align: left;
+    }
+    .item-main:hover { background: var(--surface); }
+    .item-main .go { color: var(--muted); opacity: 0; transition: opacity 0.15s; }
+    .item-main:hover .go, .item-main:focus-visible .go { opacity: 1; color: var(--accent); }
+    .item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .item-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-meta { color: var(--muted); font-size: 12px; }
+
+    .favs {
+      display: grid; grid-template-columns: repeat(2, 14px); grid-auto-rows: 14px; gap: 3px;
+      align-content: center; justify-content: center; flex-shrink: 0; width: 38px; height: 38px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    }
+    .favs.solo { grid-template-columns: 20px; grid-auto-rows: 20px; }
+    .fav { display: block; width: 100%; height: 100%; border-radius: 3px; }
+    .fav-empty { background: var(--accent-soft); }
+    @media (prefers-color-scheme: dark) { img.fav { padding: 1px; background: #e8eaed; } } /* favicon gelap tetap terlihat */
+
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--muted);
+    }
+    .icon-btn:hover, .icon-btn[aria-expanded="true"] { background: var(--surface); color: var(--text); }
+
+    /* panel aksi / konfirmasi di bawah baris */
+    .panel { padding: 0 8px 8px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .act {
+      display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 12px; text-align: left;
+    }
+    .act:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .act.danger { color: var(--danger); }
+    .act.danger:hover:not(:disabled) { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .confirm { padding: 8px 10px; background: var(--danger-soft); border-radius: 9px; }
+    .confirm p { margin: 0 0 8px; font-size: 12px; }
+    .confirm-btns { display: flex; justify-content: flex-end; gap: 6px; }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12px; }
+    .btn-ghost { background: var(--card); border-color: var(--line); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-accent { background: var(--accent); color: var(--accent-ink); }
+    .rename { display: flex; gap: 6px; padding: 4px; width: 100%; }
+    .rename .field { height: 34px; }
+
+    .empty { padding: 18px 12px; text-align: center; color: var(--muted); }
+    .empty svg { width: 34px; height: 34px; color: var(--accent); margin-bottom: 6px; }
+    .empty strong { display: block; color: var(--text); margin-bottom: 2px; }
+
+    /* ---- notifikasi singkat */
+    .toast {
+      position: fixed; left: 12px; right: 12px; bottom: 10px;
+      padding: 9px 12px; background: var(--text); color: var(--bg); border-radius: 10px; font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); opacity: 0; transform: translateY(8px);
+      transition: opacity 0.2s, transform 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: none; }
+    .toast.error { background: var(--danger); color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .toast, .item-main .go { transition: none; } }
+
+    footer { margin-top: 10px; padding: 10px 16px 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; text-align: center; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <img src="icons/icon48.png" width="30" height="30" alt="" />
+    <div>
+      <h1>GroupTab</h1>
+      <p id="summary" class="muted">Save your open tabs as a group and reopen them anytime.</p>
+    </div>
+  </header>
+
+  <section class="save" aria-labelledby="saveTitle">
+    <label id="saveTitle" class="label" for="groupName">Save tabs as a new group</label>
+    <input id="groupName" class="field" type="text" autocomplete="off" placeholder="Group name, e.g. Client A research" />
+    <button id="saveBtn" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span id="saveLabel">Save tabs</span>
+    </button>
+    <p id="saveHint" class="hint"></p>
+  </section>
+
+  <section class="groups" aria-labelledby="groupsTitle">
+    <div class="groups-head">
+      <h2 id="groupsTitle">Saved groups</h2>
+      <span id="groupCount" class="badge" hidden></span>
+    </div>
+    <div id="searchWrap" class="search" hidden>
+      <input id="search" class="field" type="search" placeholder="Search groups" aria-label="Search groups" />
+    </div>
+    <ul id="groupList" class="list"></ul>
+  </section>
+
+  <footer id="footer"></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

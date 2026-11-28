@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "GroupTab",
+  "version": "1.1",
+  "description": "Save your open tabs as a group (a bookmark folder) and reopen them anytime.",
+  "author": "Fandi Presly Simamora <fandi.simamora@gmail.com>",
+  "homepage_url": "https://github.com/fandipres",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "bookmarks",
+    "favicon"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
