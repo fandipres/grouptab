@@ -1,13 +1,12 @@
 {
   "manifest_version": 3,
   "name": "GroupTab",
-  "version": "1.2",
+  "version": "1.3",
   "description": "Save your open tabs as a group (a bookmark folder) and reopen them anytime.",
   "author": "Fandi Presly Simamora <fandi.simamora@gmail.com>",
   "homepage_url": "https://github.com/fandipres",
   "permissions": [
     "tabs",
-    "tabGroups",
     "bookmarks",
     "favicon"
   ],

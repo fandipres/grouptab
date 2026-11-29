@@ -205,11 +205,7 @@ async function openGroup(folderId, groupTitle) {
     createdTabIds.push(tab.id);
   }
 
-  if (createdTabIds.length > 1) {
-    const groupId = await chrome.tabs.group({ tabIds: createdTabIds });
-    await chrome.tabGroups.update(groupId, { title: groupTitle, color: "blue" });
-  }
-
+  // Tab dibuka sebagai tab biasa, sengaja tanpa Chrome tab group (permintaan pemilik, 1.3).
   if (createdTabIds.length > 0) {
     chrome.tabs.update(createdTabIds[0], { active: true });
   } else {
@@ -313,7 +309,7 @@ function renderItem(folder, children) {
   const links = children.filter(c => c.url);
   const when = relativeTime(folder.dateGroupModified || folder.dateAdded);
 
-  const main = el("button", { class: "item-main", type: "button", title: `Open ${tabsText(links.length)} in a tab group` },
+  const main = el("button", { class: "item-main", type: "button", title: `Open ${tabsText(links.length)}` },
     favStack(links),
     el("span", { class: "item-text" },
       el("span", { class: "item-name", text: folder.title }),
