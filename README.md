@@ -57,6 +57,6 @@ After you change the code, click the reload button on the GroupTab card in `chro
 
 ## License
 
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+This project is licensed under the [MIT License](LICENSE).
 
 Part of [Presly Studio](https://www.fandipres.my.id).
