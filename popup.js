@@ -368,8 +368,8 @@ async function loadSavedGroups() {
 
 function renderFooter() {
   $("footer").replaceChildren(
-    "Made by Fandi Presly Simamora · ",
-    el("a", { href: "https://github.com/fandipres", target: "_blank", rel: "noopener", text: "github.com/fandipres" }));
+    "Part of ",
+    el("a", { href: "https://www.fandipres.my.id", target: "_blank", rel: "noopener", text: "Presly Studio" }));
 }
 
 // ---------- mulai

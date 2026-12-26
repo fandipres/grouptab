@@ -1,8 +1,8 @@
-# 🗂️ GroupTab: Save Tabs as Groups
+# GroupTab
 
 GroupTab is a Chrome extension that saves your open tabs as a named group and opens them again later as regular tabs, without Chrome's colored tab groups. Each group is stored as a folder in your bookmarks, so your groups stay with your Chrome bookmarks (including sync, if you use it) and remain there even if you remove the extension.
 
-## ✨ Key Features
+## Features
 
 * **Save All or Selected Tabs:** Save every tab in the current window, or Ctrl/Shift-click tabs to save only some of them.
 * **Open in One Click:** One click reopens every tab in a saved group as regular tabs. No Chrome tab group is created.
@@ -12,23 +12,18 @@ GroupTab is a Chrome extension that saves your open tabs as a named group and op
 * **Stored as Bookmarks:** Groups live in a "GroupTab" folder in your bookmarks. Nothing is sent to a server.
 * **Light and Dark Mode:** The popup follows your system theme.
 
-## 💻 Application Preview
+## Preview
 
 ![Popup in Light Mode](./previews/popup-light.png)
-
 *Popup in light mode.*
 
 ![Popup in Dark Mode](./previews/popup-dark.png)
-
 *Popup in dark mode.*
 
 ![Group Actions](./previews/group-actions.png)
-
 *Actions for a saved group.*
 
-## 🛠️ Tech Stack
-
-The main technologies used in this project include:
+## Tech Stack
 
 * **Chrome Extension:**
     * Manifest V3
@@ -38,7 +33,7 @@ The main technologies used in this project include:
 
 *This extension runs entirely in your browser and does not require a backend or database.*
 
-## ⚙️ Installation & Setup
+## Getting Started
 
 Follow these steps to load the extension in Chrome:
 
@@ -56,10 +51,12 @@ Follow these steps to load the extension in Chrome:
 
 After you change the code, click the reload button on the GroupTab card in `chrome://extensions`.
 
-## 🔗 Links
+## Links
 
 * **Repository:** [github.com/fandipres/grouptab](https://github.com/fandipres/grouptab)
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+Part of [Presly Studio](https://www.fandipres.my.id).
